@@ -1,0 +1,31 @@
+[package]
+name = "qt-cleartype"
+description = "ClearType text for Qt Quick on Windows, blended as DirectWrite does, per monitor"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "GPL-3.0-or-later"
+build = "build.rs"
+# the crates that use this one get its headers and Qt modules through cxx-qt-build
+links = "qt-cleartype"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"
+too_many_lines = "warn"
+allow_attributes_without_reason = "warn"
+
+[[bin]]
+name = "text-reference"
+path = "src/bin/text_reference.rs"
+
+[dependencies]
+cxx = "1"
+cxx-qt = "0.10"
+cxx-qt-lib = { version = "0.10", features = ["qt_gui", "qt_qml"] }
+
+[build-dependencies]
+cxx-qt-build = "0.10"
+
+[dev-dependencies]
+serde_json = "1.0.154"
+tempfile = "3.27.0"

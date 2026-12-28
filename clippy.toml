@@ -1,0 +1,2 @@
+# The ~80-line hint for functions in docs/CODING.md (clippy's own default is 100).
+too-many-lines-threshold = 80
