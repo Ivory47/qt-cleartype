@@ -17,7 +17,7 @@ Elsewhere than on Windows, and where Qt doesn't draw with the GPU, Qt's own draw
 ## Use
 ```toml
 [dependencies]
-qt-cleartype = { git = "ssh://git@github.com/Ivory47/qt-cleartype.git", rev = "<commit>" }
+qt-cleartype = { git = "https://github.com/Ivory47/qt-cleartype", rev = "<commit>" }
 ```
 After the `QGuiApplication` is made and before the first window, call `qt_cleartype::install()`, or in C++:
 ```cpp
