@@ -131,6 +131,8 @@ fn shader_resources() -> PathBuf {
     qrc += "  </qresource>\n</RCC>\n";
     let file = out.join(QRC_FILE);
     std::fs::write(&file, qrc).unwrap_or_else(|e| panic!("can't write {}: {e}", file.display()));
+    // watched like the shaders in it; what it lists changes only with this script
+    date_like(&file, Path::new("build.rs"));
     file
 }
 
